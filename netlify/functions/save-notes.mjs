@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-const MAX_NOTES_SIZE = 100 * 1024;
+const MAX_NOTES_SIZE = 1024 * 1024;
 const DEFAULT_CHARACTER_KEY = "syebastyian";
 
 export default async (request) => {
@@ -29,6 +29,20 @@ export default async (request) => {
     payload = await request.json();
   } catch {
     return json({ error: "Invalid JSON" }, 400);
+  }
+
+  if (payload.pages !== undefined) {
+    if (!Array.isArray(payload.pages) || !payload.pages.length || payload.pages.length > 200 ||
+        payload.pages.some(page => typeof page !== "string")) {
+      return json({ error: "Invalid pages" }, 400);
+    }
+    const encoded = new TextEncoder().encode(JSON.stringify(payload.pages));
+    if (encoded.byteLength > MAX_NOTES_SIZE) return json({ error: "Notes are too large" }, 413);
+    const updatedAt = new Date().toISOString();
+    const store = getStore("character-notes");
+    // Keep the original single-page note untouched for recovery.
+    await store.setJSON(getCharacterKey(request) + "-pages-v1", { pages: payload.pages, updatedAt });
+    return json({ ok: true, updatedAt });
   }
 
   if (typeof payload.notes !== "string") {

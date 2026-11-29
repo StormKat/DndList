@@ -365,3 +365,9 @@
   top: .8em;
   border-block-start: 1px solid currentColor;
 }
+.notes-pagination { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+.notes-pagination button, .notes-pagination select {
+  font: inherit; padding: 7px 12px; border: 1px solid #806777; border-radius: 6px;
+  color: #f5e5d1; background: #302530; min-height: 40px;
+}
+.notes-pagination button:disabled { opacity: .4; }

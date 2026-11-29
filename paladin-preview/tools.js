@@ -333,9 +333,73 @@ window.addEventListener('DOMContentLoaded', function() {
 
 
 const NOTES_DRAFT_KEY = 'alden_notes_draft';
+const NOTES_PAGES_KEY = 'alden_notes_pages_draft_v1';
+let notePages = [''];
+let notePageIndex = 0;
+let notesReady = false;
+let notesCloudReady = false;
 let notesLoaded = false;
 let notesDirty = false;
 let notesSaveTimer = null;
+
+function readNotesPagesDraft() {
+  try {
+    const pages = JSON.parse(localStorage.getItem(NOTES_PAGES_KEY));
+    if (Array.isArray(pages) && pages.length && pages.every(page => typeof page === 'string')) return pages;
+  } catch {}
+  return null;
+}
+
+function captureNotePage() {
+  notePages[notePageIndex] = getNotesEditorHtml();
+}
+
+function notesSnapshot() {
+  captureNotePage();
+  return JSON.stringify(notePages);
+}
+
+function cacheNotePages() {
+  localStorage.setItem(NOTES_PAGES_KEY, notesSnapshot());
+}
+
+function renderNotePage() {
+  setNotesEditorHtml(notePages[notePageIndex]);
+  const select = document.getElementById('notes-page-select');
+  select.replaceChildren(...notePages.map((_, index) => {
+    const option = document.createElement('option');
+    option.value = index;
+    option.textContent = 'Страница ' + (index + 1) + ' из ' + notePages.length;
+    return option;
+  }));
+  select.value = notePageIndex;
+  document.getElementById('notes-prev').disabled = !notesReady || notePageIndex === 0;
+  document.getElementById('notes-next').disabled = !notesReady || notePageIndex === notePages.length - 1;
+  document.getElementById('notes-add-page').disabled = !notesReady;
+  select.disabled = !notesReady;
+}
+
+function switchNotePage(index) {
+  if (!notesReady) return;
+  captureNotePage();
+  notePageIndex = Math.max(0, Math.min(notePages.length - 1, index));
+  renderNotePage();
+  document.getElementById('notes-editor').scrollTop = 0;
+}
+
+document.getElementById('notes-prev').addEventListener('click', () => switchNotePage(notePageIndex - 1));
+document.getElementById('notes-next').addEventListener('click', () => switchNotePage(notePageIndex + 1));
+document.getElementById('notes-page-select').addEventListener('change', event => switchNotePage(Number(event.target.value)));
+document.getElementById('notes-add-page').addEventListener('click', () => {
+  if (!notesReady) return;
+  if (notePages.length >= 200) return setNotesStatus('Достигнут предел: 200 страниц', 'error');
+  captureNotePage();
+  notePages.push('');
+  notePageIndex = notePages.length - 1;
+  renderNotePage();
+  markNotesChanged();
+  document.getElementById('notes-editor').focus();
+});
 
 function setNotesStatus(message, state = '') {
   const status = document.getElementById('notes-status');
@@ -480,7 +544,7 @@ function wrapNoteSelection(className) {
 
 function markNotesChanged() {
   notesDirty = true;
-  localStorage.setItem(NOTES_DRAFT_KEY, getNotesEditorHtml());
+  cacheNotePages();
   setNotesStatus('Есть несохранённые изменения', 'saving');
   scheduleNotesSave();
 }
@@ -525,8 +589,15 @@ async function loadNotes() {
   notesLoaded = true;
 
   const localDraft = localStorage.getItem(NOTES_DRAFT_KEY);
+  const pagesDraft = readNotesPagesDraft();
+  const editor = document.getElementById('notes-editor');
+  editor.contentEditable = 'false';
+  renderNotePage();
   if (localPreview) {
-    setNotesEditorHtml(localDraft || '');
+    notePages = pagesDraft || [localDraft || ''];
+    notesReady = true;
+    renderNotePage();
+    editor.contentEditable = 'true';
     setNotesStatus('Сохранение в этом браузере');
     return;
   }
@@ -539,40 +610,56 @@ async function loadNotes() {
     if (!response.ok) throw new Error('Не удалось загрузить заметки');
 
     const result = await response.json();
-    if (notesDirty) return;
-    if (localDraft !== null && localDraft !== result.notes) {
-      setNotesEditorHtml(localDraft);
+    const cloudPages = Array.isArray(result.pages?.pages) && result.pages.pages.length &&
+      result.pages.pages.every(page => typeof page === 'string') ? result.pages.pages : [result.notes || ''];
+    notePages = cloudPages.slice();
+    if (pagesDraft && JSON.stringify(pagesDraft) !== JSON.stringify(cloudPages)) {
+      // Keep both versions rather than overwrite a cloud page with an older draft.
+      for (const page of pagesDraft) if (!notePages.includes(page)) notePages.push(page);
       notesDirty = true;
-      setNotesStatus('Открыт локальный черновик. Введи пароль, чтобы сохранить его в облако.', 'saving');
+      setNotesStatus('Облачные страницы открыты; отличающиеся локальные черновики добавлены в конец.', 'saving');
+    } else if (!pagesDraft && localDraft !== null && localDraft !== result.notes && !notePages.includes(localDraft)) {
+      notePages.push(localDraft);
+      notesDirty = true;
+      setNotesStatus('Старый локальный черновик сохранён отдельной страницей.', 'saving');
     } else {
-      setNotesEditorHtml(result.notes || '');
       setNotesStatus(
-        result.updatedAt ? 'Сохранено в облаке · ' + formatNotesDate(result.updatedAt) : 'Досье пока пустое',
-        result.updatedAt ? 'saved' : ''
+        result.pages?.updatedAt || result.updatedAt ? 'Заметки загружены из облака' : 'Досье пока пустое',
+        result.pages?.updatedAt || result.updatedAt ? 'saved' : ''
       );
     }
+    notesCloudReady = true;
   } catch(error) {
-    if (notesDirty) return;
-    setNotesEditorHtml(localDraft || '');
-    notesDirty = localDraft !== null;
+    notePages = pagesDraft || [localDraft || ''];
+    notesDirty = pagesDraft !== null || localDraft !== null;
     setNotesStatus(
       localDraft !== null ? 'Нет связи с облаком. Открыт локальный черновик.' : 'Нет связи с облаком.',
       'error'
     );
+  } finally {
+    notesReady = true;
+    renderNotePage();
+    editor.contentEditable = 'true';
   }
 }
 
 function scheduleNotesSave() {
   clearTimeout(notesSaveTimer);
   const password = document.getElementById('notes-password').value;
-  if (!password) return;
+  if (!password || !notesCloudReady || localPreview) return;
   notesSaveTimer = setTimeout(saveNotes, 1200);
 }
 
 async function saveNotes() {
+  if (!notesReady) return;
   if (localPreview) {
-    localStorage.setItem(NOTES_DRAFT_KEY, getNotesEditorHtml());
+    cacheNotePages();
     setNotesStatus('Сохранено в браузере', 'saved');
+    return;
+  }
+  if (!notesCloudReady) {
+    cacheNotePages();
+    setNotesStatus('Черновик сохранён в браузере. Перезагрузи страницу для загрузки облака перед синхронизацией.', 'error');
     return;
   }
   const editor = document.getElementById('notes-editor');
@@ -588,7 +675,8 @@ async function saveNotes() {
   }
 
   clearTimeout(notesSaveTimer);
-  const notesHtml = getNotesEditorHtml();
+  const notesHtml = notesSnapshot();
+  cacheNotePages();
   saveButton.disabled = true;
   setNotesStatus('Сохраняю в Netlify...', 'saving');
 
@@ -599,7 +687,7 @@ async function saveNotes() {
         'content-type': 'application/json',
         'x-upload-token': password
       },
-      body: JSON.stringify({ notes: notesHtml })
+      body: JSON.stringify({ pages: JSON.parse(notesHtml) })
     });
 
     let result = {};
@@ -611,12 +699,12 @@ async function saveNotes() {
     }
 
     sessionStorage.setItem(EDIT_TOKEN_KEY, password);
-    notesDirty = getNotesEditorHtml() !== notesHtml;
+    notesDirty = notesSnapshot() !== notesHtml;
     if (notesDirty) {
       scheduleNotesSave();
       setNotesStatus('Есть новые изменения', 'saving');
     } else {
-      localStorage.removeItem(NOTES_DRAFT_KEY);
+      localStorage.removeItem(NOTES_PAGES_KEY);
       setNotesStatus('Сохранено в облаке · ' + formatNotesDate(result.updatedAt), 'saved');
     }
   } catch(error) {
@@ -628,7 +716,7 @@ async function saveNotes() {
 
 document.getElementById('notes-editor').addEventListener('input', function() {
   notesDirty = true;
-  localStorage.setItem(NOTES_DRAFT_KEY, getNotesEditorHtml());
+  cacheNotePages();
   setNotesStatus(localPreview ? 'Сохранено в браузере' : 'Есть несохранённые изменения', localPreview ? 'saved' : 'saving');
   scheduleNotesSave();
 });

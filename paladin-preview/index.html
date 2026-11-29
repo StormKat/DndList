@@ -309,6 +309,12 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
       </div>
     </div>
 
+    <div class="notes-pagination" aria-label="Страницы заметок">
+      <button type="button" id="notes-prev" aria-label="Предыдущая страница">←</button>
+      <select id="notes-page-select" aria-label="Перейти к странице"></select>
+      <button type="button" id="notes-next" aria-label="Следующая страница">→</button>
+      <button type="button" id="notes-add-page">+ Новая страница</button>
+    </div>
     <div class="notebook">
       <div class="notes-toolbar" aria-label="Форматирование заметок">
         <button type="button" class="notes-tool" title="Жирный" onmousedown="event.preventDefault()" onclick="formatNote('bold')">B</button>

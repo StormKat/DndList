@@ -9,14 +9,16 @@ export default async (request) => {
 
   const store = getStore("character-notes");
   const result = await store.getWithMetadata(getCharacterKey(request), { type: "text" });
+  const pages = await store.getWithMetadata(getCharacterKey(request) + "-pages-v1", { type: "json" });
 
   if (!result) {
-    return json({ notes: "", updatedAt: null });
+    return json({ notes: "", updatedAt: null, pages: pages?.data || null });
   }
 
   return json({
     notes: result.data,
     updatedAt: result.metadata?.updatedAt || null,
+    pages: pages?.data || null,
   });
 };
 
