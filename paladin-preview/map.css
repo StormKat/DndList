@@ -1,6 +1,56 @@
-.barovia-map-icon { filter: drop-shadow(0 0 3px #ac60ed); }
+.barovia-map-icon { filter: drop-shadow(0 0 2px #ac60edaa); }
+.vallaki-map-icon { filter: drop-shadow(0 0 2px #dba46188); }
+.map-tab-art {
+  position: relative; display: inline-grid; place-items: center;
+  width: 26px; height: 26px; flex: 0 0 26px; isolation: isolate;
+}
+.map-tab-art img { position: relative; z-index: 1; }
+.map-tab-castle::before, .map-tab-castle::after,
+.map-tab-gate::before, .map-tab-gate::after {
+  content: ""; position: absolute; pointer-events: none; border-radius: 50%;
+}
+.map-tab-castle::before {
+  inset: 1px -3px; z-index: -1;
+  background: radial-gradient(ellipse, #b474f88c, #8852cc45 40%, transparent 72%);
+  opacity: .45;
+}
+.map-tab-castle::after {
+  z-index: 2; left: 43%; top: 44%; width: 4px; height: 9px;
+  background: radial-gradient(ellipse, #edc3ffb0, #a959ef65 45%, transparent 75%);
+  opacity: .4;
+}
+.map-tab-gate::before, .map-tab-gate::after {
+  z-index: 2; top: 53%; width: 5px; height: 6px;
+  background: radial-gradient(ellipse, #fff0a8, #ffb33aa0 35%, transparent 75%);
+  opacity: .65;
+}
+.map-tab-gate::before { left: 29%; }
+.map-tab-gate::after { right: 29%; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-tab-castle::before { animation: castle-magic-breathe 3.8s ease-in-out infinite; }
+  .map-tab-castle::after { animation: castle-window-pulse 2.9s ease-in-out infinite; }
+  .map-tab-gate::before { animation: gate-lantern-flicker 2.3s linear infinite; }
+  .map-tab-gate::after { animation: gate-lantern-flicker 1.9s linear -.8s infinite; }
+}
+@keyframes castle-magic-breathe {
+  0%, 100% { opacity: .3; transform: scale(.88); }
+  50% { opacity: .95; transform: scale(1.15); }
+}
+@keyframes castle-window-pulse {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .9; }
+}
+@keyframes gate-lantern-flicker {
+  0%, 100% { opacity: .65; transform: scale(.95); }
+  17%, 61% { opacity: .95; transform: scale(1.15); }
+  23%, 76% { opacity: .4; transform: scale(.8); }
+  40%, 88% { opacity: .8; transform: scale(1.05); }
+}
 .paladin-nav [data-panel="barovia"]:is(:hover, [aria-pressed=true]) .barovia-map-icon {
   filter: drop-shadow(0 0 4px #ca83ff);
+}
+.paladin-nav [data-panel="vallaki"]:is(:hover, [aria-pressed=true]) .vallaki-map-icon {
+  filter: drop-shadow(0 0 3px #edba7c);
 }
 
 .faerun {
