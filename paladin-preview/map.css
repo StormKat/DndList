@@ -89,6 +89,12 @@
 .map-placing .faerun-view { cursor: crosshair; }
 .faerun .map-user-pin { z-index: 2; }
 .faerun .map-user-pin::before { background: #9354ab; }
+.faerun .map-user-pin span {
+  display: block; left: 30px; bottom: 7px; transform: none;
+  max-width: 150px; white-space: normal; overflow-wrap: anywhere;
+  width: max-content; padding: 2px 5px; font-size: 10px; line-height: 1.25;
+  pointer-events: none; background: #201729db; color: #fff2e3;
+}
 #map-marker-dialog {
   width: min(360px, calc(100vw - 24px)); padding: 18px; border-radius: 12px;
   border: 1px solid #ac7cbd; background: #27212c; color: #fff2e3;
