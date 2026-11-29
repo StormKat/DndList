@@ -62,19 +62,27 @@
 }
 .faerun-pin:is(:hover, :focus-visible, [aria-pressed=true]) span { display: block; }
 .map-marker-tools {
-  position: relative; width: 100%; padding: 12px 16px;
+  position: relative; width: 100%; padding: 6px 10px;
   border: 1px solid #806777; border-radius: 12px; background: #27212cf2;
-  box-shadow: 0 3px 12px #0006; font-size: 13px;
+  box-shadow: 0 3px 12px #0006; font-size: 12px;
 }
 #panel-barovia { height: auto; }
 .barovia-canvas { position: relative; height: clamp(340px, 72dvh, 800px); overflow: hidden; }
 #panel-barovia .map-marker-tools { border: 0; border-bottom: 1px solid #806777; border-radius: 0; box-shadow: none; }
-#map-marker-password { max-width: 300px; }
+.map-marker-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.map-marker-bar .map-marker-actions { margin: 0; gap: 5px; }
+.map-marker-tools .map-marker-bar input {
+  width: 170px; max-width: 100%; flex: 0 1 170px; margin: 0;
+  padding: 5px 8px; min-height: 32px;
+}
+.map-marker-tools .map-marker-bar button { padding: 5px 9px; min-height: 32px; }
+.map-marker-library { flex: 1 0 90px; }
+.map-marker-library[open] { flex-basis: 100%; }
 .map-marker-tools summary { cursor: pointer; font-weight: 700; }
 .map-marker-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .map-marker-tools button, #map-marker-dialog button { padding: 7px 9px; border-radius: 6px; cursor: pointer; }
 .map-marker-tools input, #map-marker-name { width: 100%; min-width: 0; margin-top: 8px; padding: 8px; border-radius: 6px; }
-#map-marker-status { font-size: 11px; margin: 7px 0; overflow-wrap: anywhere; }
+#map-marker-status { font-size: 10px; line-height: 1.35; margin: 3px 0 0; overflow-wrap: anywhere; }
 #map-marker-list { max-height: min(20dvh, 160px); overflow: auto; overscroll-behavior: contain; }
 #map-marker-list > div { display: flex; gap: 4px; margin-top: 4px; }
 #map-marker-list > div > button:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; }
@@ -86,3 +94,9 @@
   border: 1px solid #ac7cbd; background: #27212c; color: #fff2e3;
 }
 #map-marker-dialog::backdrop { background: #0e0814a6; }
+@media (pointer: coarse) {
+  .map-marker-tools .map-marker-bar button,
+  .map-marker-tools .map-marker-bar input,
+  .map-marker-library summary { min-height: 40px; }
+  .map-marker-library summary { display: flex; align-items: center; }
+}
