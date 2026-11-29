@@ -3,7 +3,7 @@ function initMap(panel, places = []) {
   const view = panel.querySelector('.faerun-view');
   const world = view.firstElementChild;
   const image = world.querySelector('img');
-  const search = panel.querySelector('input');
+  const search = panel.querySelector('.faerun-search input');
   const results = panel.querySelector('.faerun-results');
   const width = Number(image.getAttribute('width'));
   const height = Number(image.getAttribute('height'));
@@ -103,6 +103,7 @@ function initMap(panel, places = []) {
   ].map(([name, alias, x, y, detail]) => [name, alias, x / 1824, y / 1368, detail]);
   let x = 0, y = 0, scale = 0, fit = 0;
   const pointers = new Map();
+  let placementStart = null;
 
   function draw() {
     const bound = (offset, size, viewport) => size <= viewport
@@ -135,6 +136,12 @@ function initMap(panel, places = []) {
     pins.forEach(pin => pin.setAttribute('aria-pressed', 'false'));
     draw();
   }
+  panel.addEventListener('map-focus', event => {
+    scale = Math.max(scale, Math.min(2.5, fit * 3));
+    x = view.clientWidth / 2 - event.detail.x * width * scale;
+    y = view.clientHeight / 2 - event.detail.y * height * scale;
+    draw();
+  });
   function choose(index) {
     const [name, , px, py] = places[index];
     pins.forEach((pin, i) => pin.setAttribute('aria-pressed', String(i === index)));
@@ -213,6 +220,9 @@ function initMap(panel, places = []) {
   }, { passive: false });
   view.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.target.closest('button')) return;
+    if (panel.classList.contains('map-placing')) {
+      placementStart = pointers.size ? null : point(event);
+    }
     pointers.set(event.pointerId, point(event));
     view.setPointerCapture(event.pointerId);
   });
@@ -227,6 +237,18 @@ function initMap(panel, places = []) {
       const ratio = Math.hypot(c - e, d - f) / Math.max(1, Math.hypot(a - e, b - f));
       zoom(scale * ratio, (c + e) / 2, (d + f) / 2, (a + e) / 2, (b + f) / 2);
     } else { x += c - a; y += d - b; draw(); }
+  });
+  view.addEventListener('pointerup', event => {
+    if (placementStart && pointers.size === 1 && panel.classList.contains('map-placing')) {
+      const [px, py] = point(event);
+      if (Math.hypot(px - placementStart[0], py - placementStart[1]) < 6) {
+        const nx = (px - x) / (width * scale), ny = (py - y) / (height * scale);
+        if (nx >= 0 && nx <= 1 && ny >= 0 && ny <= 1) {
+          panel.dispatchEvent(new CustomEvent('map-place', { detail: { x: nx, y: ny } }));
+        }
+      }
+    }
+    placementStart = null;
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
     view.addEventListener(type, event => pointers.delete(event.pointerId)));

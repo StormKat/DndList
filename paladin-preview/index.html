@@ -379,6 +379,26 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
   <span class="faerun-credit">Фаэрун · 1372 ЛД · David Bishop</span>
 </section>
 <section class="tab-panel faerun" id="panel-barovia" aria-label="Карта Баровии">
+  <details class="map-marker-tools" open>
+    <summary>Мои метки</summary>
+    <div class="map-marker-actions">
+      <button type="button" id="map-add-marker" aria-pressed="false">+ Добавить метку</button>
+      <button type="button" id="map-save-markers">Сохранить</button>
+    </div>
+    <input type="password" id="map-marker-password" autocomplete="current-password" placeholder="Пароль редактора" aria-label="Пароль синхронизации меток">
+    <p id="map-marker-status" role="status"></p>
+    <div id="map-marker-list" aria-label="Сохранённые метки"></div>
+  </details>
+  <dialog id="map-marker-dialog">
+    <form id="map-marker-form">
+      <label>Название метки<input id="map-marker-name" maxlength="100" required autocomplete="off"></label>
+      <div class="map-marker-actions">
+        <button type="submit">Готово</button>
+        <button type="button" id="map-marker-delete">Удалить</button>
+        <button type="button" id="map-marker-cancel">Отмена</button>
+      </div>
+    </form>
+  </dialog>
   <div class="faerun-view" tabindex="0" aria-label="Карта: стрелки перемещают, плюс и минус меняют масштаб">
     <div class="faerun-world">
       <img data-src="barovia-map.jpg" alt="Карта долины Баровии без подписей" width="4096" height="2626" draggable="false">
@@ -481,5 +501,6 @@ document.querySelector('.paladin-nav').addEventListener('click', event => {
 </script>
 <script src="battle.js"></script>
 <script src="map.js"></script>
+<script src="map-markers.js"></script>
 </body>
 </html>

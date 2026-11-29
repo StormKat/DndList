@@ -61,3 +61,25 @@
   font-size: 12px; display: none;
 }
 .faerun-pin:is(:hover, :focus-visible, [aria-pressed=true]) span { display: block; }
+.map-marker-tools {
+  position: absolute; z-index: 4; top: 12px; left: 12px;
+  width: min(310px, calc(100% - 72px)); padding: 10px;
+  border: 1px solid #806777; border-radius: 12px; background: #27212cf2;
+  box-shadow: 0 3px 12px #0006; font-size: 13px;
+}
+.map-marker-tools summary { cursor: pointer; font-weight: 700; }
+.map-marker-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.map-marker-tools button, #map-marker-dialog button { padding: 7px 9px; border-radius: 6px; cursor: pointer; }
+.map-marker-tools input, #map-marker-name { width: 100%; min-width: 0; margin-top: 8px; padding: 8px; border-radius: 6px; }
+#map-marker-status { font-size: 11px; margin: 7px 0; overflow-wrap: anywhere; }
+#map-marker-list { max-height: min(20dvh, 160px); overflow: auto; overscroll-behavior: contain; }
+#map-marker-list > div { display: flex; gap: 4px; margin-top: 4px; }
+#map-marker-list > div > button:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.map-placing .faerun-view { cursor: crosshair; }
+.faerun .map-user-pin { z-index: 2; }
+.faerun .map-user-pin::before { background: #9354ab; }
+#map-marker-dialog {
+  width: min(360px, calc(100vw - 24px)); padding: 18px; border-radius: 12px;
+  border: 1px solid #ac7cbd; background: #27212c; color: #fff2e3;
+}
+#map-marker-dialog::backdrop { background: #0e0814a6; }
