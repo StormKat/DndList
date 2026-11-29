@@ -12,7 +12,7 @@
 
 .paladin .character-masthead {
   display: grid;
-  grid-template-columns: clamp(130px, 22vw, 212px) minmax(0, 1fr);
+  grid-template-columns: clamp(230px, 31vw, 320px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(20px, 5vw, 56px);
   padding: clamp(18px, 4vw, 40px);
@@ -75,9 +75,9 @@
 }
 .portrait-frame #portrait-video {
   position: absolute;
-  inset: 5px;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   border-radius: 6px;
   background: #142133;
@@ -85,6 +85,61 @@
   pointer-events: none;
 }
 .portrait-frame.is-playing #portrait-video { opacity: 1; }
+.paladin.dark .portrait-frame, .paladin .portrait-frame {
+  padding: 0;
+  border: 5px solid #be9454;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #b18aa548, transparent 35%, #ae893325),
+    repeating-linear-gradient(115deg, #34263c 0 2px, #302237 2px 5px);
+  color: #fff0d1;
+  box-shadow: inset 0 0 0 1px #ecd399, 0 10px 24px #0a101db0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.collectible-heading, .collectible-edition {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  font: 800 9px/1.4 Manrope, sans-serif; letter-spacing: .07em;
+}
+.collectible-type { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #171322; border: 1px solid #c6a16c; font-size: 15px; }
+.collectible-name { margin: 0; font: 700 clamp(16px, 1.8vw, 21px)/1.15 "PT Serif", Georgia, serif; }
+.collectible-art { position: relative; overflow: hidden; }
+.collectible-heading, .collectible-name, .collectible-caption, .collectible-ability, .collectible-edition {
+  position: absolute; left: 12px; right: 12px; z-index: 3;
+  pointer-events: none; text-shadow: 0 1px 5px #000, 0 1px 10px #000;
+}
+.collectible-heading { bottom: 138px; }
+.collectible-name { bottom: 110px; }
+.paladin .portrait-frame h1.collectible-name {
+  margin: 0; padding: 0; letter-spacing: 0;
+  font: 700 clamp(16px, 1.8vw, 21px)/1.15 "PT Serif", Georgia, serif;
+}
+.dossier-title { margin: 8px 0 16px; font: 700 clamp(30px, 4vw, 52px)/1.05 "PT Serif", Georgia, serif; color: #fff0dc; }
+.dossier-intro { max-width: 42ch; margin: 0 0 22px; color: #d7c7d9; font: 500 clamp(15px, 1.8vw, 18px)/1.6 Spectral, Georgia, serif; }
+.dossier-facts { display: grid; gap: 14px; margin: 0 0 20px; }
+.dossier-facts > div { padding-left: 12px; border-left: 1px solid #b194bd77; }
+.dossier-facts dt { margin-bottom: 3px; }
+.dossier-facts dd { margin: 0; font-size: 14px; line-height: 1.5; color: #f4e9df; }
+.dossier-objective { border-top: 1px solid #b194bd66; padding-top: 12px; max-width: 44ch; }
+.dossier-objective span { font: 700 10px/1.4 Manrope, sans-serif; text-transform: uppercase; letter-spacing: .09em; color: #d9b683; }
+.dossier-objective p { margin: 5px 0 14px; color: #e5d6e4; font-size: 14px; line-height: 1.5; }
+.dossier-story-link { color: #e2c398; font-size: 13px; text-underline-offset: 4px; }
+.collectible-caption { bottom: 85px; font: 700 9px/1.5 Manrope, sans-serif; }
+.collectible-ability { display: grid; gap: 3px; bottom: 36px; padding: 7px 0; border-block: 1px solid #dac29866; }
+.collectible-ability span { color: #cdb5db; font: 600 8px/1.3 Manrope, sans-serif; }
+.collectible-ability strong { font: 700 15px/1.3 "PT Serif", Georgia, serif; }
+.collectible-edition { bottom: 10px; color: #ddc493; font-size: 8px; }
+.collectible-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 52%, #120d1bb8 72%, #120d1bf0 95%);
+}
+.paladin .portrait-frame::after {
+  z-index: 2;
+  background: linear-gradient(120deg, transparent 15%, #b7e9ff35 30%, #efb9ff45 43%, #ffe6a94a 55%, transparent 72%),
+    radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), #fff8db55, transparent 55%);
+  background-size: 200% 200%, 100% 100%;
+  background-position: var(--shine-x, 50%) var(--shine-y, 50%), center;
+  mix-blend-mode: screen;
+}
 
 .paladin .brand, .paladin .toolbar-actions, .paladin .toolbar button, .paladin .paladin-nav button {
   display: flex;
@@ -176,7 +231,7 @@
 @media (max-width: 620px) {
   .paladin .brand > span { display: none; }
   .paladin .character-masthead { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
-  .portrait-stand { width: min(52%, 175px); justify-self: center; }
+  .portrait-stand { width: min(100%, 320px); justify-self: center; }
   .character-masthead h1 { margin-bottom: 16px; }
   .character-masthead .identity { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .paladin .columns { grid-template-columns: minmax(0, 1fr); }
