@@ -168,12 +168,23 @@ function initMap(panel, places = []) {
     world.append(pin);
     return pin;
   });
+  let viewportWidth = 0, viewportHeight = 0;
   new ResizeObserver(() => {
     if (!view.clientWidth || !view.clientHeight) return;
     if (!image.hasAttribute('src')) image.src = image.dataset.src;
+    const centerX = scale ? (viewportWidth / 2 - x) / scale : width / 2;
+    const centerY = scale ? (viewportHeight / 2 - y) / scale : height / 2;
+    const relativeZoom = fit ? scale / fit : 1;
     fit = Math.min(view.clientWidth / width, view.clientHeight / height);
+    viewportWidth = view.clientWidth;
+    viewportHeight = view.clientHeight;
     if (!scale) reset();
-    else zoom(scale);
+    else {
+      scale = Math.max(fit, Math.min(2.5, fit * relativeZoom));
+      x = viewportWidth / 2 - centerX * scale;
+      y = viewportHeight / 2 - centerY * scale;
+      draw();
+    }
   }).observe(view);
 
   const matches = () => places.map(([name, alias], index) => ({name, alias, index}))
