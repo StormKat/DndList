@@ -547,3 +547,24 @@
   .paladin.dark .paladin-nav::before { display: none; }
   .paladin.dark .paladin-nav button { height: 48px; min-height: 48px; gap: 1px; }
 }
+
+/* Unfolded landscape PWA: share the right column with the iOS status cluster. */
+@media screen and (display-mode: standalone) and (orientation: landscape) and (min-width: 600px) and (min-height: 500px) {
+  body.paladin.dark {
+    --status-column: max(var(--rail), env(safe-area-inset-right));
+    padding-right: var(--status-column);
+  }
+  .paladin.dark .paladin-nav {
+    width: var(--status-column);
+    padding: max(112px, 17dvh, env(safe-area-inset-top)) 6px max(10px, env(safe-area-inset-bottom));
+    gap: 2px;
+  }
+  .paladin.dark .paladin-nav::before { display: none; }
+  .paladin.dark .paladin-nav button {
+    flex: 1 1 0;
+    min-height: 44px;
+    max-height: 92px;
+    gap: 2px;
+  }
+  .paladin.dark .paladin-nav button:nth-child(5) { margin-top: 0; }
+}
