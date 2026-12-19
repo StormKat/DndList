@@ -174,3 +174,376 @@
 @media (prefers-reduced-motion: no-preference) {
   .paladin.dark .battle-card { transition: background-color .2s ease; }
 }
+
+/* Keep every destination visible as the viewport changes. */
+.nav-short { display: none; }
+@media screen and (max-width: 1100px) {
+  body.paladin.dark {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-text-size-adjust: 100%;
+  }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  .paladin.dark .section-trail { margin-block: 8px; font-size: 12px; }
+  .paladin.dark :is(.sheet.sheet,.inventory-panel,.notes-panel) { padding: 12px; }
+  .paladin.dark :is(input:not([type=checkbox]), select, textarea) { font-size: 16px; }
+  .paladin.dark :is(.inv-qty-btn,.inv-remove-btn,.battle-hp button,.battle-slots button,.faerun-controls button) {
+    width: 44px; height: 44px; padding: 0;
+  }
+  .paladin.dark :is(.inv-add-btn,.notes-pagination button,.notes-pagination select,.notes-save-btn,.map-marker-bar button,.battle-heading button) { min-height: 44px; }
+  .paladin.dark .notes-tool { min-width: 36px; height: 40px; font-size: 12px; }
+  .paladin.dark .battle-hands-pips {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(100%, 240px);
+  }
+  .paladin.dark .battle-hands-pips button { width: 100%; height: 40px; padding: 0; }
+  .paladin.dark .battle-card p { font-size: 14px; line-height: 1.55; }
+  .paladin.dark .faerun:not(.map-expanded):not(#panel-barovia) { height: clamp(300px, calc(100dvh - 166px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 800px); }
+  .paladin.dark .faerun:not(.map-expanded) .barovia-canvas { height: clamp(300px, calc(100dvh - 262px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 760px); }
+}
+@media screen and (max-width: 700px) {
+  .paladin.dark .inv-grid, .paladin.dark .columns { grid-template-columns: minmax(0, 1fr); }
+  .paladin.dark .faerun:not(.map-expanded):not(#panel-barovia) { height: clamp(300px, 62dvh, 650px); }
+  .paladin.dark .faerun:not(.map-expanded) .barovia-canvas { height: clamp(300px, 52dvh, 610px); }
+}
+@media screen and (min-width: 621px) and (max-width: 1100px) {
+  .paladin.dark .character-masthead { padding: 16px; gap: 20px; grid-template-columns: 35% minmax(0,1fr); }
+  .paladin.dark .dossier-intro { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+  .paladin.dark .dossier-facts { gap: 8px; margin-bottom: 10px; }
+  .paladin.dark .dossier-title { margin-block: 5px 10px; }
+  .paladin.dark :is(.sheet fieldset,.battle-card,.battle-card[data-tone],.battle-resources > div,.battle-result,.battle-short-rest,.notes-panel,.inv-section,.inv-currency) {
+    border-width: 16px; border-image-width: 16px;
+  }
+  .paladin.dark .ability { padding: 10px 6px; }
+  .paladin.dark .ability h3 { letter-spacing: .01em; }
+  .paladin.dark .battle-resources {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8px;
+  }
+  .paladin.dark .battle-resources > div { padding: 6px; justify-items: center; }
+  .paladin.dark .battle-resources > div:first-child { grid-column: 1; grid-row: 1; }
+  .paladin.dark .battle-resources > div:nth-child(2) { grid-row: 2; grid-column: 1; }
+  .paladin.dark .battle-resources > div:last-child { grid-column: 2; grid-row: 1 / 3; }
+  .paladin.dark .battle-hp input { width: 48px; height: 40px; font-size: 21px; text-align: center; }
+}
+@media screen and (max-width: 840px) {
+  .paladin.dark .vitals { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 6px; }
+  .paladin.dark .vital { grid-column: span 2; padding: 8px 3px; }
+  .paladin.dark .vital.health { grid-column: span 4; }
+  .paladin.dark .vital .label { letter-spacing: 0; overflow-wrap: anywhere; }
+  .paladin.dark .ability h3 { overflow-wrap: anywhere; }
+  .paladin.dark .inv-item { grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (min-width: 375px) and (max-width: 1100px) {
+  .paladin.dark .hp button { width: 42px; height: 44px; padding: 0; }
+  .paladin.dark .hp input { width: 40px; font-size: 21px; }
+}
+
+/* Heraldry and panel hierarchy */
+@media screen {
+  .paladin.dark {
+    --vellum: #e6ccaa;
+    --amethyst: #d3b6ef;
+    --rule: #c5b0de26;
+  }
+  .paladin.dark .brand small, .paladin.dark .identity-hero .edition,
+  .paladin.dark .dossier-objective span { color: var(--vellum); }
+  .paladin.dark .dossier-facts dt { color: var(--amethyst); font-size: 10px; }
+  .paladin.dark .dossier-intro, .paladin.dark .dossier-objective p { color: #dfdbe7; }
+  .paladin.dark .dossier-title { text-shadow: 0 2px 8px #0e0b15; }
+  .paladin.dark .dossier-story-link {
+    display: inline-block; padding: 8px 0; color: var(--vellum);
+    text-underline-offset: 5px; text-decoration-color: #c5a07c80;
+  }
+  .paladin.dark .paladin-nav button[aria-pressed=true] {
+    background: radial-gradient(ellipse at bottom, #63488280, #33284150);
+    box-shadow: inset 0 -7px 18px #956bce13;
+  }
+  .paladin.dark .paladin-nav button[aria-pressed=true] img {
+    filter: drop-shadow(0 0 5px #cea3ff85);
+  }
+  .paladin.dark .section-trail [aria-current] { color: var(--vellum); }
+  .paladin.dark .vital {
+    background-image: linear-gradient(155deg,#ac98e315,transparent 65%);
+    border-color: #b7a3d12e;
+  }
+  .paladin.dark .vital.health { background: linear-gradient(145deg,#392432,#231e2b); }
+  .paladin.dark .vital .label { color: #ccc2d7; }
+  .paladin.dark .sheet legend, .paladin.dark .inv-section-title {
+    color: var(--vellum); font-size: 11px; letter-spacing: .08em;
+  }
+  .paladin.dark .ability { background: linear-gradient(145deg,#252534,#1a1c25 65%); }
+  .paladin.dark .ability h3, .paladin.dark .sheet th { color: var(--amethyst); }
+  .paladin.dark .score .modifier { color: #f0d7b6; }
+  .paladin.dark .score small { border-color: #bc9fd755; color: #dad3e5; }
+  .paladin.dark .check:has(.trained) { color: #e1c4ff; font-weight: 600; }
+  .paladin.dark .trained { background: #d3acff; box-shadow: 0 0 6px #b88aff80; }
+  .paladin.dark .sheet :is(td,th,.check) { border-color: var(--rule); }
+  .paladin.dark .sheet tr:nth-child(even) { background: #c7b5ee08; }
+  .paladin.dark .sheet td { font-size: 14px; line-height: 1.5; }
+  .paladin.dark .sheet td:first-child { color: #e1d7ec; font-weight: 600; }
+  .paladin.dark .battle-card { --tone: #b0d7d1; }
+  .paladin.dark .battle-card[data-tone="Оружие"] { --tone: #eac092; }
+  .paladin.dark .battle-card[data-tone^="Заклинание"] { --tone: var(--amethyst); }
+  .paladin.dark .battle-card[data-tone^="Заклинание клятвы"] { --tone: #edaab5; }
+  .paladin.dark .battle-card header {
+    border-bottom: 1px solid var(--rule); padding-bottom: 10px;
+  }
+  .paladin.dark .battle-card header small {
+    color: var(--tone); font-size: 11px; letter-spacing: .04em;
+  }
+  .paladin.dark .battle-card .battle-icon {
+    background: radial-gradient(circle, color-mix(in srgb, var(--tone) 23%, transparent), transparent 72%);
+  }
+  .paladin.dark .battle-card p { color: #d2cfde; }
+  .paladin.dark .battle-resources > div > span:first-child { color: var(--vellum); }
+  .paladin.dark :is(.inv-title,.notes-title,.battle-heading h2) {
+    font: 500 clamp(25px, 3.4vw, 38px)/1.2 Spectral, Georgia, serif;
+    color: #f1ebf6;
+  }
+  .paladin.dark .inv-section-title .ui-icon { width: 23px; height: 23px; }
+  .paladin.dark .inv-item { border-color: var(--rule); }
+  .paladin.dark :is(.inv-add-btn,.notes-save-btn,.map-marker-actions button):enabled {
+    background: linear-gradient(#443754,#31293e);
+    border-color: #ad8bc766; color: #f2e7fb;
+  }
+  .paladin.dark .notes-toolbar { background: #191b25; border-color: var(--rule); }
+  .paladin.dark .faerun-brand {
+    padding: 7px 12px 7px 50px; border-radius: 6px;
+    background: url("rpg-icons/wind-rose.svg") 7px center / 36px no-repeat #14141ee6;
+    border: 1px solid #bc9f7966;
+  }
+  .paladin.dark .faerun-brand strong { font: 500 17px/1.1 Spectral, Georgia, serif; color: var(--vellum); }
+  .paladin.dark .faerun-wordmark > span { color: inherit; opacity: 1; }
+  .paladin.dark .faerun-brand small { color: #d0c8de; }
+}
+
+@media screen {
+  .paladin.dark .sheet fieldset:has(table) { container-type: inline-size; }
+  .paladin.dark .sheet :is(.weapon-table,.spell-table) td { overflow-wrap: normal; hyphens: auto; }
+  .paladin.dark .sheet .spell-table td:first-child { width: 35%; }
+  @container (max-width: 430px) {
+    .sheet :is(.weapon-table,.spell-table) thead {
+      position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+    }
+    .sheet :is(.weapon-table,.spell-table, .weapon-table tbody, .spell-table tbody) { display: block; }
+    .sheet :is(.weapon-table,.spell-table) tr {
+      display: grid; padding: 10px 4px; gap: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .paladin.dark .sheet :is(.weapon-table,.spell-table) tr td {
+      padding: 0; width: auto; border: 0; overflow-wrap: anywhere;
+    }
+    .paladin.dark .sheet :is(.weapon-table,.spell-table) tr td:first-child {
+      grid-column: 1 / -1; color: var(--vellum); font-size: 15px;
+    }
+    .sheet .weapon-table tr { grid-template-columns: auto 1fr; column-gap: 12px; }
+    .sheet .weapon-table td:last-child { grid-column: 1 / -1; }
+    .sheet .weapon-table td:nth-child(2)::before { content: "Атака "; color: var(--amethyst); }
+    .sheet .weapon-table td:nth-child(3)::before { content: "Урон "; color: var(--amethyst); }
+  }
+}
+
+/* Barovia — persistent navigation and character stage */
+@media screen {
+  body.paladin.dark {
+    --rail: clamp(86px, 10vw, 122px);
+    --gold: #efcf97;
+    --display: Spectral, Georgia, serif;
+    background: #0c0d13 !important;
+  }
+  .paladin.dark .castle-scene::after { background: linear-gradient(#090912ab,#0b0c13f5 80%); }
+  .paladin.dark .toolbar { display: none; }
+  .paladin.dark .paladin-nav {
+    position: fixed; z-index: 30; inset: 0 0 0 auto;
+    display: flex; flex-direction: column; align-items: stretch;
+    width: calc(var(--rail) + env(safe-area-inset-right)); margin: 0;
+    padding: max(12px,env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 6px;
+    gap: clamp(2px, .7dvh, 10px); overflow: auto;
+    border-radius: 0; border: 0; border-left: 1px solid #bd997849;
+    background: linear-gradient(165deg,#24202c,#101019 48%,#15131f);
+    box-shadow: -6px 0 24px #0003;
+  }
+  .paladin.dark .paladin-nav::before {
+    content: ""; flex: 0 0 clamp(34px,7dvh,78px);
+    background: url(rpg-icons/eclipse-blade.svg) center / contain no-repeat;
+  }
+  .paladin.dark .paladin-nav button {
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; min-height: 52px; height: clamp(52px,10.5dvh,92px);
+    gap: 5px; padding: 3px 0; flex: none;
+    font: 500 clamp(11px,1.15vw,13px)/1.25 Manrope,system-ui,sans-serif;
+    border: 1px solid transparent; border-radius: 6px; outline-offset: -2px;
+  }
+  .paladin.dark .paladin-nav button:nth-child(5) { margin-top: 6px; }
+  .paladin.dark .paladin-nav .rpg-icon,
+  .paladin.dark .paladin-nav .map-tab-art { width: clamp(24px,4.4dvh,36px); height: clamp(24px,4.4dvh,36px); flex: none; }
+  .paladin.dark .paladin-nav button[aria-pressed=true] {
+    background: radial-gradient(ellipse at right,#61486c99,#36273c70);
+    border-color: #e4c18b60; box-shadow: inset -3px 0 #e7bc7b;
+    color: #ffe4b6;
+  }
+  .paladin-nav .nav-long, .map-fullscreen-open .paladin.dark .paladin-nav { display: none; }
+  .paladin-nav .nav-short { display: inline; }
+  .paladin.dark .section-trail {
+    min-height: 54px; margin: 0 auto; justify-content: space-between;
+    font-size: 13px; letter-spacing: .03em;
+  }
+  .paladin.dark .section-trail::after {
+    content: "БАРОВИЯ　✦　III"; color: #c9ab7f;
+    font: 600 10px/1.3 Manrope,system-ui,sans-serif; letter-spacing: .18em;
+  }
+  .paladin.dark .section-trail a { text-decoration: none; }
+  .paladin.dark #panel-sheet, .paladin.dark #panel-spells,
+  .paladin.dark .inventory-panel {
+    background: none; box-shadow: none; border: 0; padding: 0;
+  }
+  .hero-layout {
+    display: grid; grid-template-columns: clamp(196px,26%,288px) 1fr;
+    align-items: center; gap: 18px clamp(18px,3vw,44px);
+    padding: clamp(16px,2.4vw,36px);
+    background: linear-gradient(0deg,#101018 4%,transparent 55%),
+      linear-gradient(90deg,#09081155,#14101c66 46%,transparent 80%),
+      url(shar-sanctuary.jpg) 89% center / cover;
+    border-block: 1px solid #cab08660; border-radius: 5px;
+  }
+  .paladin.dark .hero-layout .character-masthead {
+    display: block; grid-column: 2; grid-row: 1;
+    background: none; padding: 0;
+  }
+  .hero-layout .portrait-stand { grid-area: 1 / 1; }
+  .paladin.dark .hero-layout .portrait-frame {
+    border-width: 3px; border-radius: 9px;
+    box-shadow: 0 14px 34px #000b, 0 0 0 4px #0f0b13, 0 0 0 5px #cca87580;
+  }
+  .paladin.dark .hero-layout .dossier-title {
+    margin: 14px 0; font: 500 clamp(47px,6.6vw,88px)/.95 var(--display);
+    letter-spacing: -.035em; color: #fff0d9; text-shadow: 0 3px 18px #090612;
+  }
+  .oath { font: 500 clamp(15px,1.7vw,21px)/1.35 var(--display); color: #ead9f7; }
+  .hero-links { display: flex; gap: 10px; margin-top: clamp(18px,3vw,32px); flex-wrap: wrap; }
+  .hero-links a {
+    display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+    min-height: 44px; padding: 6px 16px; border: 1px solid #b8987099;
+    background: #16121ce0; border-radius: 4px; color: #f3d9b2;
+    font: 600 14px Manrope,system-ui,sans-serif; text-decoration: none;
+  }
+  .hero-links img { width: 25px; height: 25px; }
+  .hero-links a:first-child { background: linear-gradient(#67447e,#392845); color: #fff3fe; border-color: #c79fdc; }
+  .hero-links a:hover { filter: brightness(1.25); }
+  .paladin.dark .hero-layout .vitals {
+    grid-column: 1 / -1; margin: 0; gap: 6px; align-items: stretch;
+    grid-template-columns: 1fr minmax(195px,1.6fr) repeat(3,1fr);
+  }
+  .paladin.dark .hero-layout .vital {
+    grid-column: auto; gap: 3px; padding: 10px 3px;
+    background: linear-gradient(160deg,#292734e8,#15141ef0); border: 1px solid #ddbe912d;
+    border-radius: 5px;
+  }
+  .paladin.dark .hero-layout .vital.health { background: linear-gradient(160deg,#432332ed,#1c1622); }
+  .stat-art { order: -1; width: 28px; height: 28px; }
+  .paladin.dark .hero-layout .vital strong { font-size: 29px; line-height: 1; color: #ffe4b7; }
+  .paladin.dark .hero-layout .vital .label { font-size: 10px; margin: 0; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .hero-layout .vital small { font-size: 11px; }
+  .life-line { width: 88%; height: 5px; margin: 3px 0; background: #110d15; border-radius: 4px; }
+  .life-line::before { content: ""; display: block; height: 100%; width: var(--health); background: linear-gradient(90deg,#ab3659,#ff8993); border-radius: inherit; }
+  .journal {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+    background: linear-gradient(120deg,#211f2a,#11121bf2); margin: 16px 0 0;
+    padding: clamp(16px,2.6vw,32px); border-top: 1px solid #d5b88855;
+  }
+  .journal h2 { font: 500 28px/1.2 var(--display); color: var(--gold); margin: 6px 0; }
+  .paladin.dark .journal .dossier-intro { margin: 0; font-size: 14px; line-height: 1.65; }
+  .journal .dossier-facts { margin: 0; gap: 10px; }
+  .journal .dossier-objective { border: 0; padding: 0; }
+  .paladin.dark .character-story { margin: 0 0 22px; border-radius: 0; }
+  .paladin.dark :is(.inventory-toolbar,.battle-heading,.notes-heading) {
+    padding: clamp(15px,2.5vw,36px);
+    background: linear-gradient(90deg,#100d18ef,#1e1528ad 65%,#21182855),url(castle-hall-unlit.jpg) center 62% / cover;
+    border-block: 1px solid #cfad7666; margin-bottom: 16px; gap: 14px;
+  }
+  .paladin.dark :is(.inv-title,.notes-title,.battle-heading h2) { color: #ffe9c9; font-size: clamp(28px,4vw,48px); }
+  .paladin.dark :is(.inv-title,.notes-title) img { width: 42px; height: 42px; }
+  .paladin.dark .battle-heading p { color: #d7cbde; }
+  .paladin.dark .battle-resources > div { background-image: radial-gradient(ellipse at top,#393044,#171822); }
+  .action-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 12px; }
+  .paladin.dark .action-filter button { min-height: 44px; padding: 6px 13px; font-size: 13px; }
+  .paladin.dark .action-filter button[aria-pressed=true] { border-color: #d4ae7e; color: var(--gold); background: #433041; }
+  .battle-card[hidden] { display: none; }
+  .paladin.dark .battle-card[data-tone] { background-image: linear-gradient(145deg,color-mix(in srgb,var(--tone) 10%, transparent),transparent 60%); }
+  .paladin.dark .faerun:not(.map-expanded):not(#panel-barovia) { height: calc(100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .paladin.dark .faerun:not(.map-expanded) .barovia-canvas { height: max(280px,calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
+}
+@media screen and (min-width: 600px) {
+  body.paladin.dark { padding-right: calc(var(--rail) + env(safe-area-inset-right)); }
+}
+@media screen and (max-width: 859px) {
+  .paladin.dark .hero-layout .vitals { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .paladin.dark .hero-layout .vital { grid-column: span 2; }
+  .paladin.dark .hero-layout .vital.health { grid-column: span 4; }
+  .journal { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .journal .dossier-objective { grid-column: 1/-1; }
+  .paladin.dark .inv-item { grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (max-width: 800px) {
+  .paladin.dark .columns, .paladin.dark .inv-grid, .battle-cards { grid-template-columns: minmax(0,1fr); }
+  .paladin.dark .hero-layout .dossier-title { font-size: 41px; }
+  .hero-links { gap: 5px; }
+  .hero-links a { padding-inline: 9px; font-size: 13px; }
+  .hero-layout { gap: 16px; padding: 14px; }
+  .paladin.dark .hero-layout .vital { padding: 7px 2px; }
+  .paladin.dark .battle-resources { grid-template-columns: 1fr; }
+  .paladin.dark .battle-resources > div:last-child { grid-column: 1; grid-row: 3; }
+}
+@media screen and (max-width: 599px) {
+  body.paladin.dark { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .paladin.dark .paladin-nav {
+    inset: auto 0 0; width: auto; flex-direction: row; gap: 0;
+    padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
+    border: 0; border-top: 1px solid #dcb98766;
+  }
+  .paladin.dark .paladin-nav::before { display: none; }
+  .paladin.dark .paladin-nav button {
+    flex: 1 0 44px; height: 54px; margin: 0; gap: 2px;
+    font-size: 10px; min-width: 0;
+  }
+  .paladin.dark .paladin-nav button:nth-child(5) { margin: 0; }
+  .paladin.dark .paladin-nav button[aria-pressed=true] { box-shadow: inset 0 2px #e7bc7b; }
+  .paladin.dark .paladin-nav .rpg-icon, .paladin.dark .paladin-nav .map-tab-art { width: 25px; height: 25px; }
+  .paladin.dark .section-trail::after { content: ""; width: 90px; height: 35px; background: url(rpg-icons/eclipse-blade.svg) right center / contain no-repeat; }
+  .hero-layout { grid-template-columns: 1fr; background: none; border: 0; padding: 0; gap: 12px; }
+  .paladin.dark .hero-layout .character-masthead {
+    grid-column: 1; padding: 22px 16px;
+    background: linear-gradient(90deg,#100d19a8,transparent),url(shar-sanctuary.jpg) 89% center / cover;
+  }
+  .paladin.dark .hero-layout .dossier-title { font-size: clamp(42px,12vw,60px); }
+  .hero-layout .vitals { grid-row: 2; }
+  .hero-layout .portrait-stand { grid-area: 3 / 1; width: min(80%,310px); margin: 12px auto; }
+  .journal { grid-template-columns: 1fr; }
+  .paladin.dark .faerun:not(.map-expanded):not(#panel-barovia) { height: calc(100dvh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .paladin.dark .faerun:not(.map-expanded) .barovia-canvas { height: max(285px,calc(100dvh - 286px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
+}
+@media screen and (max-width: 440px) {
+  .paladin.dark .paladin-nav button { font-size: 0; }
+  .paladin.dark .paladin-nav button[aria-pressed=true] { font-size: 10px; flex-basis: 68px; }
+}
+@media screen and (min-width: 801px) {
+  .paladin.dark .inv-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .paladin.dark .inv-section { min-width: 0; }
+}
+@media screen and (min-width: 801px) and (max-width: 1100px) {
+  .paladin.dark .inv-item { grid-template-columns: minmax(0,1fr); }
+  .paladin.dark .inv-item-controls { justify-content: flex-end; }
+  .paladin.dark .inv-qty-input { min-width: 0; width: 58px; }
+}
+@media screen and (min-width: 860px) and (max-width: 1000px) {
+  .paladin.dark .hero-layout .vital .label { font-size: 9px; letter-spacing: 0; }
+  .paladin.dark .hero-layout .vital small { font-size: 10px; }
+}
+@media screen and (min-width: 600px) and (max-height: 580px) {
+  .paladin.dark .paladin-nav::before { display: none; }
+  .paladin.dark .paladin-nav button { height: 48px; min-height: 48px; gap: 1px; }
+}

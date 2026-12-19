@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <defs>
+    <g id="point" stroke="#efd5a2" stroke-width=".8">
+      <path fill="#d5aa76" d="M0 -31L6 -6L0 0Z"/>
+      <path fill="#493452" d="M0 -31L-6 -6L0 0Z"/>
+    </g>
+    <g id="rose">
+      <use href="#point"/><use href="#point" transform="rotate(90)"/>
+      <use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <circle r="23" fill="#151621" stroke="#a88c72"/>
+  <circle r="19" fill="none" stroke="#dcc9ad" stroke-dasharray="1 2"/>
+  <use href="#rose" transform="rotate(45) scale(.8)"/><use href="#rose"/>
+  <circle r="5" fill="#785399" stroke="#ffe0a6"/><circle cx="-1" cy="-1" r="1.8" fill="#eee3ff"/>
+</svg>

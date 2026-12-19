@@ -106,12 +106,12 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
 </div>
 <nav class="paladin-nav" aria-label="Разделы персонажа">
   <button type="button" data-panel="sheet" aria-pressed="true"><img class="rpg-icon" src="rpg-icons/scroll.png" alt="">Лист</button>
-  <button type="button" data-panel="spells" aria-pressed="false"><img class="rpg-icon" src="rpg-icons/upg_sword.png" alt="">Заклинания и бой</button>
+  <button type="button" data-panel="spells" aria-label="Заклинания и бой" aria-pressed="false"><img class="rpg-icon" src="rpg-icons/upg_sword.png" alt=""><span class="nav-long">Заклинания и бой</span><span class="nav-short">Бой</span></button>
   <button type="button" data-panel="inventory" aria-pressed="false"><img class="rpg-icon" src="rpg-icons/backpack.png" alt="">Инвентарь</button>
   <button type="button" data-panel="notes" aria-pressed="false"><img class="rpg-icon" src="rpg-icons/tome.png" alt="">Заметки</button>
-  <button type="button" data-panel="map" aria-pressed="false"><img class="rpg-icon" src="rpg-icons/map.png" alt="">Карта Фаэруна</button>
-  <button type="button" data-panel="barovia" aria-pressed="false"><span class="map-tab-art map-tab-castle" aria-hidden="true"><img class="rpg-icon barovia-map-icon" src="rpg-icons/barovia-castle.png" alt=""></span>Карта Баровии</button>
-  <button type="button" data-panel="vallaki" aria-pressed="false"><span class="map-tab-art map-tab-gate" aria-hidden="true"><img class="rpg-icon vallaki-map-icon" src="rpg-icons/vallaki-gate.png" alt=""></span>Город Валакия</button>
+  <button type="button" data-panel="map" aria-label="Карта Фаэруна" aria-pressed="false"><img class="rpg-icon" src="rpg-icons/map.png" alt=""><span class="nav-long">Карта Фаэруна</span><span class="nav-short">Фаэрун</span></button>
+  <button type="button" data-panel="barovia" aria-label="Карта Баровии" aria-pressed="false"><span class="map-tab-art map-tab-castle" aria-hidden="true"><img class="rpg-icon barovia-map-icon" src="rpg-icons/barovia-castle.png" alt=""></span><span class="nav-long">Карта Баровии</span><span class="nav-short">Баровия</span></button>
+  <button type="button" data-panel="vallaki" aria-label="Город Валакия" aria-pressed="false"><span class="map-tab-art map-tab-gate" aria-hidden="true"><img class="rpg-icon vallaki-map-icon" src="rpg-icons/vallaki-gate.png" alt=""></span><span class="nav-long">Город Валакия</span><span class="nav-short">Валакия</span></button>
 </nav>
 <div class="section-trail">
   <nav aria-label="Хлебные крошки"><ol>
@@ -121,7 +121,18 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
   </ol></nav>
 </div>
 <main class="sheet tab-panel active" id="panel-sheet">
+<div class="hero-layout">
 <header class="character-masthead">
+  <div class="identity-hero">
+    <p class="edition">БАРОВИЯ　 /　 ПАЛАДИН III</p>
+    <h2 class="dossier-title">Палыч<br>Каратау</h2>
+    <p class="oath">Шадар-кай　·　Клятва мести</p>
+    <div class="hero-links">
+      <a href="#spells"><img src="rpg-icons/upg_sword.png" alt="">В бой</a>
+      <a href="#character-story">Предыстория</a>
+    </div>
+  </div>
+</header>
   <div class="portrait-stand">
     <div class="portrait-frame">
       <div class="collectible-heading"><span>ПАЛАДИН · УР. 3</span><span class="collectible-type" aria-label="Тёмный тип">☾</span></div>
@@ -135,19 +146,26 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
       <div class="collectible-edition"><span>BAROVIA · 003/099</span><span aria-label="Редкая карта">★</span></div>
     </div>
   </div>
-  <div class="identity-hero">
-  <p class="edition">Личное досье · Баровия</p>
-  <h2 class="dossier-title">Вернуть своё.</h2>
-  <p class="dossier-intro">Одна жизнь осталась на камнях Лускана. Вторую подарила Шар. Осталось выбраться из тумана и закончить начатое.</p>
+<section class="vitals" aria-label="Боевые показатели">
+  <div class="vital"><strong>17</strong><img class="stat-art" alt="" src="rpg-icons/shield.png"><span class="label">Класс брони</span><small>Кольчуга + Оборона</small></div>
+  <div class="vital health"><div class="hp"><button class="screen" id="down" aria-label="Убавить хит">−</button><input id="hp" type="number" min="0" max="27" value="27" aria-label="Текущие хиты"><span>/ 27</span><button class="screen" id="up" aria-label="Добавить хит">+</button></div><span class="life-line" aria-hidden="true"></span><span class="label">Хиты</span><label>Временные <input id="temp" type="number" min="0" value="0" style="width:4em"></label></div>
+  <div class="vital"><strong>+1</strong><img class="stat-art" alt="" src="rpg-icons/upg_spear.png"><span class="label">Инициатива</span></div>
+  <div class="vital"><strong>30</strong><img class="stat-art" alt="" src="rpg-icons/fairy.png"><span class="label">Скорость, фт</span><small>Средний размер</small></div>
+  <div class="vital"><strong>13</strong><img class="stat-art" alt="" src="rpg-icons/keen-senses.png"><span class="label">Пассивная внимательность</span></div>
+</section>
+</div>
+<section class="journal">
+  <div><p class="edition">Личное досье</p>
+    <h2>Вернуть своё.</h2>
+    <p class="dossier-intro">Одна жизнь осталась на камнях Лускана. Вторую подарила Шар. Осталось выбраться из тумана и закончить начатое.</p>
+  </div>
   <dl class="dossier-facts">
     <div><dt>Происхождение</dt><dd>Солдат из Рашемена</dd></div>
     <div><dt>Позывной из таверны</dt><dd>Шарик. Для смелых: Шароёб.</dd></div>
     <div><dt>Незаконченные дела</dt><dd>Тайцы в Лускане. Совет собственной церкви.</dd></div>
   </dl>
   <div class="dossier-objective"><span>Ближайшая цель</span><p>Выбраться из Баровии. Набраться сил. Вернуть церковь под свой контроль.</p></div>
-  <a class="dossier-story-link" href="#character-story" onclick="document.getElementById('character-story').open = true">Читать предысторию →</a>
-  </div>
-</header>
+</section>
 <details class="character-story" id="character-story">
   <summary>Предыстория</summary>
   <div class="character-story-prose">
@@ -166,13 +184,6 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
     <p>Отсюда нужно выбраться и набраться сил. Я ещё поднимусь к башне в Лускане. А потом спущусь в свою церковь и попрошу совет вернуть мне ключи. Попрошу один раз.</p>
   </div>
 </details>
-<section class="vitals" aria-label="Боевые показатели">
-  <div class="vital"><strong>17</strong><span class="label">Класс брони</span><small>Кольчуга + Оборона</small></div>
-  <div class="vital health"><div class="hp"><button class="screen" id="down" aria-label="Убавить хит">−</button><input id="hp" type="number" min="0" max="27" value="27" aria-label="Текущие хиты"><span>/ 27</span><button class="screen" id="up" aria-label="Добавить хит">+</button></div><span class="label">Хиты</span><label>Временные <input id="temp" type="number" min="0" value="0" style="width:4em"></label></div>
-  <div class="vital"><strong>+1</strong><span class="label">Инициатива</span></div>
-  <div class="vital"><strong>30</strong><span class="label">Скорость, фт</span><small>Средний размер</small></div>
-  <div class="vital"><strong>13</strong><span class="label">Пассивная внимательность</span></div>
-</section>
 <div class="columns">
 <div class="stack">
   <fieldset><legend>Характеристики</legend><p class="muted" style="margin-bottom:8px">Бонус мастерства <b>+2</b> · ● Владение</p><div id="abilities" class="abilities"></div></fieldset>
@@ -184,14 +195,14 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
 </div>
 <div class="stack">
   <fieldset><legend>Оружие и атаки</legend>
-    <table><thead><tr><th>Оружие</th><th>Атака</th><th>Урон</th><th>Мастерство</th></tr></thead><tbody>
+    <table class="weapon-table"><thead><tr><th>Оружие</th><th>Атака</th><th>Урон</th><th>Мастерство</th></tr></thead><tbody>
     <tr><td>Двуручный меч</td><td>+6</td><td>2к6 + 4, рубящий</td><td>Задевание (Graze)</td></tr>
     <tr><td>Копьё</td><td>+6</td><td>1к6 + 4, колющий</td><td>Ослабление (Sap), бросок 20/60 фт; 1к8 + 4 двумя руками в ближнем бою</td></tr>
     </tbody></table>
   </fieldset>
   <fieldset><legend>Подготовленные заклинания</legend>
     <p class="muted">Харизма +1 · Сл 11 · Атака заклинанием +3</p>
-    <table><thead><tr><th>Название</th><th>Эффект</th></tr></thead><tbody>
+    <table class="spell-table"><thead><tr><th>Название</th><th>Эффект</th></tr></thead><tbody>
     <tr><td>Благословение</td><td>До 3 целей добавляют 1к4 к атакам и спасброскам. Концентрация до 1 мин.</td></tr>
     <tr><td>Щит веры</td><td>Бонусное действие, 60 фт, +2 к КБ цели. Концентрация до 10 мин.</td></tr>
     <tr><td>Лечение ран</td><td>Действие, касание. Восстанавливает 2к8 + 1 ХП цели.</td></tr>
@@ -276,6 +287,12 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
     <div id="battle-death-marks"></div>
   </fieldset>
   <div id="battle-result" class="battle-result" aria-live="polite" aria-atomic="true">Формы кубиков и формулы бросков указаны на карточках.</div>
+  <div class="action-filter" role="group" aria-label="Фильтр боевых действий">
+    <button type="button" data-kind="all" aria-pressed="true">Все</button>
+    <button type="button" data-kind="weapon" aria-pressed="false">Оружие</button>
+    <button type="button" data-kind="spell" aria-pressed="false">Заклинания</button>
+    <button type="button" data-kind="other" aria-pressed="false">Способности и тактика</button>
+  </div>
   <div id="battle-cards" class="battle-cards"></div>
   <fieldset class="battle-passives">
     <legend>Пассивные особенности и черты</legend>
@@ -293,7 +310,7 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
 <div class="tab-panel" id="panel-inventory">
   <div class="inventory-panel">
     <div class="inventory-toolbar">
-      <div class="inv-title"><img class="ui-icon rpg-icon" src="rpg-icons/backpack.png" alt="">Инвентарь · Палыч Каратау</div>
+      <div class="inv-title"><img class="ui-icon rpg-icon" src="rpg-icons/backpack.png" alt="">Инвентарь</div>
       <div class="inventory-sync cloud-only">
         <input class="inv-add-input inventory-password" type="password" autocomplete="current-password"
           placeholder="Пароль синхронизации" oninput="setInventoryPassword(this.value)">
@@ -528,5 +545,27 @@ for (const [id, delta] of [['down',-1],['up',1]]) {
 <script src="map-markers.js"></script>
 <script src="map-fullscreen.js"></script>
 <script src="navigation.js"></script>
+<script>
+  function renderHealth() {
+    const ratio = Math.min(1, Math.max(0, hp.valueAsNumber / Number(hp.max) || 0));
+    document.querySelector('.life-line').style.setProperty('--health', ratio * 100 + '%');
+  }
+  document.addEventListener('sheet-resources-change', renderHealth);
+  renderHealth();
+
+  const filters = document.querySelector('.action-filter');
+  filters.addEventListener('click', event => {
+    const selected = event.target.closest('button');
+    if (!selected) return;
+    for (const button of filters.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+    for (const card of document.querySelectorAll('#battle-cards > .battle-card')) {
+      const tone = card.dataset.tone || '';
+      const kind = tone === 'Оружие' ? 'weapon' : tone.startsWith('Заклинание') ? 'spell' : 'other';
+      card.hidden = selected.dataset.kind !== 'all' && selected.dataset.kind !== kind;
+    }
+  });
+</script>
 </body>
 </html>

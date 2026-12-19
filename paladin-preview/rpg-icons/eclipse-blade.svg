@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#fff0d3"/><stop offset=".45" stop-color="#ba9876"/><stop offset="1" stop-color="#644e52"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".42" stop-color="#eadcff"/><stop offset=".55" stop-color="#b989ed" stop-opacity=".76"/><stop offset="1" stop-color="#8241cc" stop-opacity="0"/>
+    </radialGradient>
+    <g id="wing" fill="url(#steel)">
+      <path d="M75 26Q57 11 5 12Q46 17 64 28L53 24Q65 34 77 35L69 30Z"/>
+      <path d="M20 17Q48 21 56 29L39 24L44 28ZM43 29L61 33L68 38Q55 36 43 29ZM58 38L76 39L72 43Z"/>
+      <path d="M25 10Q58 8 72 19M60 14L67 11L73 16" fill="none" stroke="#ae96c0" stroke-width=".8"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(180) scale(-1 1)"/>
+  <circle cx="90" cy="27" r="26" fill="url(#halo)"/>
+  <circle cx="90" cy="27" r="17" stroke="#d7bb92" fill="none"/>
+  <circle cx="90" cy="27" r="13" stroke="#f1ddff" fill="#171124"/>
+  <path fill="url(#steel)" d="M90 1L94 6L91.5 9V16L105 13L99 19L94 20L93 44L90 55L87 44L86 20L81 19L75 13L88.5 16V9L86 6Z"/>
+  <path fill="#f3eaff" d="M87 21L90 23V52L88 43Z"/>
+  <path fill="#714c98" stroke="#ffdfa1" d="M90 12L94 18L90 23L86 18Z"/>
+</svg>
