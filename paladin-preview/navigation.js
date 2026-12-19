@@ -16,7 +16,10 @@
     current.textContent = story ? 'Предыстория' : (button.ariaLabel || button.textContent.trim());
     document.title = current.textContent + ' · Палыч Каратау';
     if (active === 'inventory') initInventory();
-    if (previous !== active && !story) window.scrollTo?.(0, 0);
+    if (previous !== active && !story) {
+      document.getElementById('sheet-scroll').scrollTop = 0;
+      window.scrollTo?.(0, 0);
+    }
     if (story) {
       const details = document.getElementById('character-story');
       details.open = true;

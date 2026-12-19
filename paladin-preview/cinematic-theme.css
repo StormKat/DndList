@@ -550,11 +550,28 @@
 
 /* Unfolded landscape PWA: share the right column with the iOS status cluster. */
 @media screen and (display-mode: standalone) and (orientation: landscape) and (min-width: 600px) and (min-height: 500px) {
+  html { overflow: hidden; overscroll-behavior: none; }
   body.paladin.dark {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--status-column);
+    height: 100dvh;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+    padding: 0;
     --status-column: max(var(--rail), env(safe-area-inset-right));
-    padding-right: var(--status-column);
   }
+  #sheet-scroll {
+    grid-area: 1 / 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .map-fullscreen-open #sheet-scroll { overflow: hidden; }
   .paladin.dark .paladin-nav {
+    grid-area: 1 / 2;
+    position: static;
+    overflow: hidden;
+    min-height: 0;
     width: var(--status-column);
     padding: max(112px, 17dvh, env(safe-area-inset-top)) 6px max(10px, env(safe-area-inset-bottom));
     gap: 2px;
