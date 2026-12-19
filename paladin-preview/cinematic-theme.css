@@ -1,0 +1,176 @@
+/* Scene-first theme: quiet surfaces, one accent, artwork carries the atmosphere. */
+.paladin.dark {
+  --paper: #17191f;
+  --ink: #e9e9ee;
+  --muted: #b0b2c0;
+  --line: #ffffff19;
+  --accent: #c6b0df;
+  color-scheme: dark;
+}
+.paladin.dark .castle-scene::after {
+  background: linear-gradient(180deg, #0c0f17a3, #10131bd9 65%, #10131bf0);
+}
+.paladin.dark .toolbar { padding-block: 20px 16px; }
+.paladin.dark .brand span { color: #dedee7; font-weight: 500; }
+.paladin.dark .brand small { color: #9c9fac; font-size: 10px; letter-spacing: .12em; }
+.paladin.dark .brand img { width: 76px; }
+.paladin.dark .paladin-nav {
+  padding: 0 4px; gap: 8px; border: 0; border-bottom: 1px solid #ffffff25;
+  border-radius: 0; background: #10131bd9; box-shadow: none; overflow-y: hidden;
+}
+.paladin.dark .paladin-nav button {
+  padding: 13px 10px; min-height: 52px; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; color: #b9bbc8; background: transparent;
+  font: 500 12px/1.4 Manrope, sans-serif;
+}
+.paladin.dark .paladin-nav button:hover { color: #f0eef6; background: #ffffff06; }
+.paladin.dark .paladin-nav button[aria-pressed=true],
+.paladin.dark .paladin-nav button[aria-pressed=true]:hover {
+  color: #f5efff; border-color: #bca3d8; background: #c6b0df0a; box-shadow: none;
+}
+.paladin.dark .paladin-nav .rpg-icon { width: 23px; height: 23px; border-radius: 0; }
+.paladin.dark .section-trail { color: #8e93a4; font-size: 11px; margin-block: -6px 18px; }
+.paladin.dark .section-trail a { color: #bcb2cd; }
+.paladin.dark .sheet.sheet,
+.paladin.dark .inventory-panel,
+.paladin.dark .notes-panel {
+  background: #15181ff5; border: 1px solid #ffffff12; border-radius: 12px;
+  box-shadow: 0 12px 40px #00000030; padding: clamp(16px, 3vw, 32px);
+}
+.paladin.dark .character-masthead {
+  border: 0; border-radius: 8px;
+  background: linear-gradient(90deg, #11131be8, #11131b9c 65%, #11131b24),
+    url("shar-sanctuary.jpg") 86% center / cover no-repeat #14141e;
+  padding: clamp(18px, 3vw, 32px);
+  gap: clamp(24px, 4vw, 48px);
+}
+.paladin.dark .identity-hero { text-shadow: none; }
+.paladin.dark .identity-hero .edition { color: #aaa5b7; font: 600 10px/1.5 Manrope, sans-serif; letter-spacing: .16em; }
+.paladin.dark .dossier-title { color: #f1eef5; font: 500 clamp(32px, 4vw, 50px)/1.12 Spectral, Georgia, serif; }
+.paladin.dark .dossier-intro { color: #c0bdca; font: 400 16px/1.8 Manrope, sans-serif; }
+.paladin.dark .dossier-facts { gap: 16px; }
+.paladin.dark .dossier-facts > div { padding-left: 0; border: 0; }
+.paladin.dark .dossier-facts dt { color: #8f94a5; font: 600 9px/1.5 Manrope, sans-serif; letter-spacing: .12em; }
+.paladin.dark .dossier-facts dd { color: #dddae5; font-size: 13px; }
+.paladin.dark .dossier-objective { border-color: #ffffff1a; }
+.paladin.dark .dossier-objective span { color: #b7a3d0; }
+.paladin.dark .dossier-objective p { color: #bdbbca; }
+.paladin.dark .dossier-story-link { color: #cdc0df; font-size: 12px; }
+.paladin.dark .portrait-frame { box-shadow: 0 12px 28px #0005; }
+.paladin.dark .character-story { background: #1c1e27; border: 1px solid #ffffff15; border-radius: 6px; }
+.paladin.dark .character-story summary { color: #c6bfd2; padding: 12px 16px; font-size: 12px; font-weight: 500; }
+.paladin.dark .character-story[open] summary { border-color: #ffffff12; }
+.paladin.dark .character-story-prose { color: #d3cfdb; }
+.paladin.dark .vital,
+.paladin.dark .sheet fieldset,
+.paladin.dark .inv-section,
+.paladin.dark .inv-currency {
+  background: #1c1f27; border: 1px solid #ffffff12; border-radius: 7px; box-shadow: none;
+}
+.paladin.dark .vital.health { background: #26202c; border-color: #8a688a44; }
+.paladin.dark .vital strong { color: #f0edf5; font: 500 28px/1.2 Spectral, Georgia, serif; }
+.paladin.dark .vital .label { color: #a4a5b4; font-size: 9px; letter-spacing: .1em; }
+.paladin.dark .sheet legend,
+.paladin.dark .sheet th,
+.paladin.dark .inv-section-title { color: #b8aec8; font: 600 10px/1.5 Manrope, sans-serif; letter-spacing: .1em; }
+.paladin.dark .sheet legend { padding-inline: 8px; }
+.paladin.dark .sheet td { color: #d4d3df; padding-block: 10px; }
+.paladin.dark .sheet td, .paladin.dark .check { border-color: #ffffff0f; }
+.paladin.dark .ability { background: #1b1e26; border: 1px solid #ffffff12; border-radius: 7px; padding: 14px 12px; box-shadow: none; }
+.paladin.dark .ability h3 { color: #9b9fb0; font-size: 10px; letter-spacing: .08em; }
+.paladin.dark .modifier { color: #e1d6ef; font: 500 32px/1.2 Spectral, Georgia, serif; }
+.paladin.dark .score small { color: #a6a4b9; }
+.paladin.dark .check { color: #d1d1dc; padding-block: 6px; }
+.paladin.dark .battle { --battle-gold: #c7b5dc; --battle-border: #ffffff20; }
+.paladin.dark .battle-heading h2,
+.paladin.dark .notes-title,
+.paladin.dark .inv-title { font-family: Spectral, Georgia, serif !important; color: #ece9f2; font-weight: 500; }
+.paladin.dark .battle-card,
+.paladin.dark .battle-card[data-tone^="Заклинание"],
+.paladin.dark .battle-resources > div,
+.paladin.dark .battle-result,
+.paladin.dark .battle-short-rest {
+  background: #1c1f28; border: 1px solid #ffffff14; border-radius: 8px; box-shadow: none;
+}
+.paladin.dark .battle-card { gap: 14px; padding: 20px; }
+.paladin.dark .battle-card h3 { color: #e8e4ef; font: 500 22px/1.25 Spectral, Georgia, serif; }
+.paladin.dark .battle-card header small { color: #9795ab; font-size: 10px; }
+.paladin.dark .battle-card p { color: #b8b8c8; font-size: 13px; line-height: 1.8; }
+.paladin.dark .battle-icon { flex-basis: 44px; height: 44px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.paladin.dark .battle-icon .rpg-icon { width: 39px; height: 39px; border-radius: 0; }
+.paladin.dark .battle-passives dt { color: #c9c1d6; font-size: 11px; }
+.paladin.dark .battle-passives dd { color: #b2b4c3; line-height: 1.7; }
+.paladin.dark .battle .battle-inspiration { background: #24212c; border-color: #8a718c44; color: #d8cde4; box-shadow: none; }
+.paladin.dark :is(.battle button, .notes-save-btn, .notes-pagination button, .notes-pagination select, .inv-add-btn, .inv-qty-btn, .inv-remove-btn) {
+  background: #2a2936; color: #ddd7e8; border: 1px solid #ffffff25; border-radius: 5px; box-shadow: none;
+}
+.paladin.dark :is(.battle button, .notes-save-btn, .inv-add-btn):enabled:hover { background: #383244; border-color: #b8a0d066; box-shadow: none; }
+.paladin.dark input:not([type=checkbox]) { background-color: #13161e; color: #e5e2ed; border-color: #ffffff25; }
+.paladin.dark :is(button, input, select, summary, a):focus-visible { outline: 2px solid #bb9cdd; outline-offset: 3px; }
+.paladin.dark .notes-toolbar { background: #1d2029; border-color: #ffffff15; }
+.paladin.dark .notes-tool { background: #282b35; color: #cbc9d9; border-color: #ffffff18; }
+.paladin.dark .notes-editor, .paladin.dark .notes-editor:focus { color-scheme: light; }
+.paladin.dark .notes-heading { gap: 16px; }
+.paladin.dark .inv-add-input, .paladin.dark .inv-qty-input, .paladin.dark .inv-money-input { background: #14171f; border-color: #ffffff20; color: #dedbe7; }
+.paladin.dark .inv-item-name::before { color: #9680ad; }
+.paladin.dark .inv-item { border-color: #ffffff0f; padding-block: 11px; }
+.paladin.dark .faerun:not(.map-expanded) { border-color: #ffffff25; border-radius: 8px; box-shadow: 0 8px 24px #0003; }
+.paladin.dark .faerun-controls button { background: #24232ff2; color: #ece8f4; border-color: #ffffff2b; }
+.paladin.dark .map-marker-tools { background: #1c1e28; color: #cdcbda; }
+.paladin.dark .map-marker-tools button { background: #2a2936; border-color: #ffffff25; border-radius: 5px; }
+.paladin.dark .faerun-search input { background: #1b1e28f2; border-color: #ffffff30; }
+/* One painted material for content panels, without decorative overlays. */
+.paladin.dark .sheet fieldset,
+.paladin.dark .battle-card,
+.paladin.dark .battle-card[data-tone],
+.paladin.dark .battle-resources > div,
+.paladin.dark .battle-result,
+.paladin.dark .battle-short-rest,
+.paladin.dark .notes-panel,
+.paladin.dark .inv-section,
+.paladin.dark .inv-currency {
+  position: relative;
+  border: 24px solid transparent;
+  border-image: url("rpg-icons/forged-frame.png") 13% / 24px / 0 stretch;
+  border-radius: 0;
+  background-clip: padding-box;
+  box-shadow: none;
+}
+.paladin.dark .sheet fieldset::after,
+.paladin.dark .battle-card::after,
+.paladin.dark .inv-section::after,
+.paladin.dark .inv-currency::after {
+  content: none;
+}
+.paladin.dark .sheet legend { color: #c5c6cc; background: #17191f; padding: 3px 8px; }
+.paladin.dark .battle-card h3::after,
+.paladin.dark .inv-section-title::after {
+  content: none;
+}
+.paladin.dark .battle-card {
+  padding: 12px;
+}
+.paladin.dark .ability { border-radius: 3px; }
+.paladin.dark .ability h3::after {
+  content: none;
+}
+@media (max-width: 620px) {
+  .paladin.dark .sheet.sheet { padding: 12px; }
+  .paladin.dark .character-masthead { padding: 16px; }
+  .paladin.dark .dossier-intro { font-size: 14px; }
+  .paladin.dark .paladin-nav button { padding: 12px 9px; }
+  .paladin.dark .battle-card { padding: 10px; }
+  .paladin.dark .sheet fieldset,
+  .paladin.dark .battle-card,
+  .paladin.dark .battle-card[data-tone],
+  .paladin.dark .battle-resources > div,
+  .paladin.dark .battle-result,
+  .paladin.dark .battle-short-rest,
+  .paladin.dark .notes-panel,
+  .paladin.dark .inv-section,
+  .paladin.dark .inv-currency { border-width: 16px; border-image-width: 16px; }
+  .paladin.dark .battle-resources { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paladin.dark .battle-card { transition: background-color .2s ease; }
+}
