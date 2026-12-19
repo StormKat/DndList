@@ -6,7 +6,7 @@
 
   function closeMap() {
     if (!expanded) return;
-    expanded.classList.remove('map-expanded');
+    expanded.classList.remove('map-expanded', 'tools-open');
     expanded.querySelector('.map-expand-button').setAttribute('aria-expanded', 'false');
     expanded.querySelector('.map-fullscreen-bar').hidden = true;
     expanded = null;
@@ -28,14 +28,37 @@
     const bar = document.createElement('div');
     bar.className = 'map-fullscreen-bar';
     bar.hidden = true;
-    const title = document.createElement('span');
-    title.textContent = panel.getAttribute('aria-label');
+    const tools = panel.querySelector('.map-marker-tools');
+    if (tools) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.textContent = 'Метки';
+      tools.id = 'fullscreen-marker-tools';
+      toggle.setAttribute('aria-controls', tools.id);
+      function showTools(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.classList.toggle('tools-open', open);
+        if (!open && tools.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+      }
+      expand.addEventListener('click', () => showTools(false));
+      toggle.addEventListener('click', () => showTools(!panel.classList.contains('tools-open')));
+      panel.addEventListener('map-focus', () => {
+        if (expanded === panel) showTools(false);
+      });
+      panel.querySelector('#map-add-marker').addEventListener('click', () => {
+        if (expanded === panel && panel.classList.contains('map-placing')) showTools(false);
+      });
+      panel.querySelector('.barovia-canvas').addEventListener('pointerdown', () => {
+        if (expanded === panel) showTools(false);
+      });
+      bar.append(toggle);
+    }
     const close = document.createElement('button');
     close.type = 'button';
-    close.textContent = 'Закрыть ×';
+    close.textContent = '×';
     close.setAttribute('aria-label', 'Выйти из полноэкранной карты');
     close.addEventListener('click', closeMap);
-    bar.append(title, close);
+    bar.append(close);
     panel.prepend(bar);
     expand.addEventListener('click', () => {
       if (expanded) closeMap();
