@@ -416,7 +416,7 @@
     font-size: 13px; letter-spacing: .03em;
   }
   .paladin.dark .section-trail::after {
-    content: "БАРОВИЯ　✦　III"; color: #c9ab7f;
+    content: "БАРОВИЯ　✦　IV"; color: #c9ab7f;
     font: 600 10px/1.3 Manrope,system-ui,sans-serif; letter-spacing: .18em;
   }
   .paladin.dark .section-trail a { text-decoration: none; }

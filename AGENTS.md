@@ -3,7 +3,7 @@
 ## Project
 
 - Repository: StormKat/DndList. Production: https://dnd5list.netlify.app/.
-- The active character is Palych Karatau, a level 3 shadar-kai Paladin with the Oath of Vengeance, 27 maximum HP and AC 17.
+- The active character is Palych Karatau, a level 4 shadar-kai Paladin with the Oath of Vengeance, 38 maximum HP and AC 17.
 - Edit `paladin-preview/` for the active website. `outputs/character-sheet.html` is an older, separate sheet; do not overwrite or deploy it by mistake.
 - Netlify runs `node netlify/build-alden.mjs` and publishes generated `outputs/alden/`. Never edit generated output as the source.
 - Backend functions live in `netlify/functions/`.
