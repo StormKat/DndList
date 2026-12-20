@@ -572,25 +572,38 @@
   .paladin.dark .paladin-nav button { height: 48px; min-height: 48px; gap: 1px; }
 }
 
+/* Keep the same scroll container through folding, rotation and window resizing.
+   The inherited 100vh minimum can exceed the visible viewport in WebKit. */
+@media screen and (display-mode: standalone) {
+  html { overflow: hidden; overscroll-behavior: none; scroll-padding-bottom: 0; }
+  body.paladin.dark {
+    position: fixed;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #sheet-scroll {
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .map-fullscreen-open #sheet-scroll { overflow: hidden; }
+}
+
 /* Unfolded landscape PWA: share the right column with the iOS status cluster. */
 @media screen and (display-mode: standalone) and (orientation: landscape) and (min-width: 600px) and (min-height: 500px) {
-  html { overflow: hidden; overscroll-behavior: none; }
   body.paladin.dark {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--status-column);
-    height: 100dvh;
     grid-template-rows: minmax(0, 1fr);
-    overflow: hidden;
     padding: 0;
     --status-column: max(var(--rail), env(safe-area-inset-right));
   }
   #sheet-scroll {
     grid-area: 1 / 1;
-    overflow: auto;
-    overscroll-behavior: contain;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  .map-fullscreen-open #sheet-scroll { overflow: hidden; }
   .paladin.dark .paladin-nav {
     grid-area: 1 / 2;
     position: static;
