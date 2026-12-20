@@ -149,7 +149,7 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
   </div>
 <section class="vitals" aria-label="Боевые показатели">
   <div class="vital"><strong>17</strong><img class="stat-art" alt="" src="rpg-icons/shield.png"><span class="label">Класс брони</span><small>Кольчуга + Оборона</small></div>
-  <div class="vital health"><div class="hp"><button class="screen" id="down" aria-label="Убавить хит">−</button><input id="hp" type="number" min="0" max="27" value="27" aria-label="Текущие хиты"><span>/ 27</span><button class="screen" id="up" aria-label="Добавить хит">+</button></div><span class="life-line" aria-hidden="true"></span><span class="label">Хиты</span><label>Временные <input id="temp" type="number" min="0" value="0" style="width:4em"></label></div>
+  <div class="vital health"><div class="hp"><button class="screen" id="down" aria-label="Убавить хит">−</button><input id="hp" type="number" inputmode="numeric" min="0" max="27" value="27" aria-label="Текущие хиты"><span>/ 27</span><button class="screen" id="up" aria-label="Добавить хит">+</button></div><span class="life-line" aria-hidden="true"></span><span class="label">Хиты</span><label>Временные <input id="temp" type="number" inputmode="numeric" min="0" value="0"></label></div>
   <div class="vital"><strong>+1</strong><img class="stat-art" alt="" src="rpg-icons/upg_spear.png"><span class="label">Инициатива</span></div>
   <div class="vital"><strong>30</strong><img class="stat-art" alt="" src="rpg-icons/fairy.png"><span class="label">Скорость, фт</span><small>Средний размер</small></div>
   <div class="vital"><strong>13</strong><img class="stat-art" alt="" src="rpg-icons/keen-senses.png"><span class="label">Пассивная внимательность</span></div>
@@ -244,7 +244,7 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
     </div>
   </form>
   <div class="battle-resources">
-    <div><span>Текущие хиты</span><div class="battle-hp"><button type="button" id="battle-down" aria-label="Убавить хит">−</button><input id="battle-hp" type="number" min="0" max="27" aria-label="Текущие хиты в бою"><span>/ 27</span><button type="button" id="battle-up" aria-label="Добавить хит">+</button></div><label>Временные <input id="battle-temp" type="number" min="0"></label></div>
+    <div><span>Текущие хиты</span><div class="battle-hp"><button type="button" id="battle-down" aria-label="Убавить хит">−</button><input id="battle-hp" type="number" inputmode="numeric" min="0" max="27" aria-label="Текущие хиты в бою"><span>/ 27</span><button type="button" id="battle-up" aria-label="Добавить хит">+</button></div><label>Временные <input id="battle-temp" type="number" inputmode="numeric" min="0"></label></div>
     <div><span>Ячейки 1-го уровня</span><div class="battle-slots"><button type="button" data-slot="1" aria-label="Ячейка 1"><span class="slot-sigil" aria-hidden="true"></span></button><button type="button" data-slot="2" aria-label="Ячейка 2"><span class="slot-sigil" aria-hidden="true"></span></button><button type="button" data-slot="3" aria-label="Ячейка 3"><span class="slot-sigil" aria-hidden="true"></span></button></div><small id="battle-slot-count"></small></div>
     <div><span>Возложение рук</span><div id="battle-hands-pips" class="battle-hands-pips" role="group" aria-label="Очки Возложения рук"></div><small id="battle-hands"></small></div>
   </div>

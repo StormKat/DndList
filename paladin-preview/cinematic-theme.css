@@ -226,7 +226,6 @@
   .paladin.dark .battle-resources > div:first-child { grid-column: 1; grid-row: 1; }
   .paladin.dark .battle-resources > div:nth-child(2) { grid-row: 2; grid-column: 1; }
   .paladin.dark .battle-resources > div:last-child { grid-column: 2; grid-row: 1 / 3; }
-  .paladin.dark .battle-hp input { width: 48px; height: 40px; font-size: 21px; text-align: center; }
 }
 @media screen and (max-width: 840px) {
   .paladin.dark .vitals { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 6px; }
@@ -236,9 +235,34 @@
   .paladin.dark .ability h3 { overflow-wrap: anywhere; }
   .paladin.dark .inv-item { grid-template-columns: minmax(0,1fr); }
 }
-@media screen and (min-width: 375px) and (max-width: 1100px) {
-  .paladin.dark .hp button { width: 42px; height: 44px; padding: 0; }
-  .paladin.dark .hp input { width: 40px; font-size: 21px; }
+/* Keep both digits visible even with WebKit's default number-field insets. */
+@media screen {
+  .paladin.dark :is(.hp, .battle-hp) {
+    display: grid;
+    grid-template-columns: 42px 48px 36px 42px;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .paladin.dark :is(.hp, .battle-hp) button { width: 100%; height: 44px; padding: 0; }
+  .paladin.dark :is(.hp, .battle-hp) span {
+    white-space: nowrap; text-align: center; font-size: 16px; color: #e0d4e5;
+  }
+  .paladin.dark :is(#hp, #battle-hp, #temp, #battle-temp) {
+    appearance: textfield;
+    min-width: 0; margin: 0; padding: 0;
+    width: 48px; height: 44px;
+    border: 1px solid #ffffff25; border-radius: 5px;
+    text-align: center; font-size: 22px; font-weight: 600;
+    line-height: normal; font-variant-numeric: tabular-nums;
+  }
+  .paladin.dark :is(#temp, #battle-temp) {
+    width: 58px; height: 36px; font-size: 17px; vertical-align: middle;
+  }
+  :is(#hp, #battle-hp, #temp, #battle-temp)::-webkit-inner-spin-button,
+  :is(#hp, #battle-hp, #temp, #battle-temp)::-webkit-outer-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
 }
 
 /* Heraldry and panel hierarchy */
