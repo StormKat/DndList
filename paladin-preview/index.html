@@ -121,6 +121,7 @@ body.paladin{background:radial-gradient(ellipse at top,#405a77 0%,#202f45 48%,#1
     <li aria-hidden="true">/</li>
     <li id="section-current" aria-current="page">Лист</li>
   </ol></nav>
+  <button type="button" id="screen-info" hidden aria-label="Проверить размеры экрана">Экран</button>
 </div>
 <main class="sheet tab-panel active" id="panel-sheet">
 <div class="hero-layout">
@@ -542,6 +543,10 @@ for (const [id, delta] of [['down',-1],['up',1]]) {
 <script src="map.js"></script>
 <script src="map-markers.js"></script>
 <script src="map-fullscreen.js"></script>
+<dialog id="screen-report" aria-label="Размеры экрана">
+  <pre></pre>
+  <form method="dialog"><button type="button" data-fit>Выровнять</button><button>Закрыть</button></form>
+</dialog>
 <script src="pwa-viewport.js"></script>
 <script src="navigation.js"></script>
 <script>

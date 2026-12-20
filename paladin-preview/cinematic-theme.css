@@ -612,7 +612,7 @@
     overflow: hidden;
     min-height: 0;
     width: var(--status-column);
-    padding: max(112px, 17dvh, env(safe-area-inset-top)) 6px max(10px, env(safe-area-inset-bottom));
+    padding: max(12px, calc(max(112px, 17dvh) - var(--status-gap, 0px)), env(safe-area-inset-top)) 6px max(10px, env(safe-area-inset-bottom));
     gap: 2px;
   }
   .paladin.dark .paladin-nav::before { display: none; }
@@ -623,4 +623,14 @@
     gap: 2px;
   }
   .paladin.dark .paladin-nav button:nth-child(5) { margin-top: 0; }
+}
+
+@media screen and (display-mode: standalone) {
+  .paladin.dark .section-trail::after { display: none; }
+  #screen-info { background: transparent; border: 0; color: var(--vellum); min-height: 44px; }
+  #screen-report { background: #191822; color: var(--ink); border: 1px solid #b99869; border-radius: 10px; }
+  #screen-report::backdrop { background: #090912ab; }
+  #screen-report pre { white-space: pre-wrap; font: 13px/1.6 monospace; }
+  #screen-report form { display: flex; justify-content: space-between; gap: 8px; }
+  #screen-report button { min-height: 44px; background: #40354c; border-radius: 5px; }
 }
