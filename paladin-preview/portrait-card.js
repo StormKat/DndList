@@ -33,7 +33,9 @@ function canPlayPortrait() {
 }
 
 function updatePortraitVideo() {
-  if (!canPlayPortrait()) {
+  const active = canPlayPortrait();
+  portraitCard.classList.toggle('in-view', active);
+  if (!active) {
     portraitVideo.pause();
     if (portraitMotion.matches) portraitCard.classList.remove('is-playing');
     return;
