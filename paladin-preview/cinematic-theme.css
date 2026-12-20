@@ -577,9 +577,8 @@
 @media screen and (display-mode: standalone) {
   html { overflow: hidden; overscroll-behavior: none; scroll-padding-bottom: 0; }
   body.paladin.dark {
-    position: fixed;
-    inset: 0;
-    height: auto;
+    position: relative;
+    height: var(--app-height, 100dvh);
     min-height: 0;
     overflow: hidden;
   }
@@ -589,6 +588,9 @@
     overscroll-behavior: contain;
   }
   .map-fullscreen-open #sheet-scroll { overflow: hidden; }
+  .paladin.dark .faerun.map-expanded, #panel-barovia.map-expanded {
+    height: var(--app-height, 100dvh);
+  }
 }
 
 /* Unfolded landscape PWA: share the right column with the iOS status cluster. */
